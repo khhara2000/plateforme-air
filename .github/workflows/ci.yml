@@ -19,8 +19,15 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
+      - name: Vérifier le secret
+        env:
+          BD_MOT_DE_PASSE: ${{ secrets.BD_MOT_DE_PASSE }}
+        run: test -n "$BD_MOT_DE_PASSE"
+
       - name: Vérifier le style
         run: ruff check .
 
       - name: Exécuter les tests
+        env:
+          BD_MOT_DE_PASSE: ${{ secrets.BD_MOT_DE_PASSE }}
         run: pytest
